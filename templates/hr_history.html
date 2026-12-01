@@ -1,0 +1,59 @@
+{% extends "hr_base.html" %}
+
+{% block title %}History - Internship System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/history.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="hr-history-page" class="history-page">
+    <header class="page-header">
+        <h1 id="hr-history-title">History</h1>
+        <p id="hr-history-subtitle">View internship application history</p>
+    </header>
+
+    <form id="hr-history-filter-form" class="history-filters" method="GET" action="/hr/history">
+        <input type="date" name="date" value="{{ selected_date }}">
+        <select name="status" onchange="this.form.submit()">
+            {% for val, label in status_options %}
+                <option value="{{ val }}" {% if val == selected_status %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filter</button>
+    </form>
+
+    <section class="table-card">
+        <table id="hr-history-table" class="history-table">
+            <thead>
+                <tr>
+                    <th>Applicant</th>
+                    <th>Internship</th>
+                    <th>Application Date</th>
+                    <th>Completion Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if history_records %}
+                    {% for item in history_records %}
+                        <tr>
+                            <td>{{ item.applicant_name }}</td>
+                            <td>{{ item.internship_title }}</td>
+                            <td>{{ item.application_date_display }}</td>
+                            <td>{{ item.completion_date_display }}</td>
+                            <td>
+                                <span class="status-badge status-{{ item.status_class }}">{{ item.status }}</span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="empty-cell">No history records found</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </section>
+</div>
+{% endblock %}

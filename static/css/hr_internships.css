@@ -1,0 +1,227 @@
+.hr-internships-page {
+    width: 100%;
+}
+
+.page-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.btn-add-internship {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background-color: #ea580c;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.btn-add-internship:hover {
+    background-color: #c2410c;
+}
+
+.internships-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #fff3e8;
+    border: 1px solid #f4e2d3;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+}
+
+.internships-filters input,
+.internships-filters select {
+    padding: 10px 14px;
+    border: 1px solid #f3d5be;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-size: 14px;
+    color: #2c2522;
+    outline: none;
+}
+
+.internships-filters input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.internships-filters button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ea580c;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.table-card {
+    background-color: #ffffff;
+    border: 1px solid #f4e2d3;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.04);
+}
+
+.internships-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.internships-table th,
+.internships-table td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid #f7ebe1;
+    font-size: 14px;
+}
+
+.internships-table th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #7c6f67;
+    background-color: #fffaf5;
+}
+
+.internships-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-active {
+    background-color: #ffedd5;
+    color: #ea580c;
+}
+
+.status-inactive {
+    background-color: #f3f4f6;
+    color: #6b7280;
+}
+
+.action-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-action {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn-edit {
+    background-color: #fff3e8;
+    color: #c2410c;
+    border-color: #fed7aa;
+}
+
+.btn-edit:hover {
+    background-color: #ffedd5;
+}
+
+.btn-delete {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+.btn-delete:hover {
+    background-color: #fee2e2;
+}
+
+.delete-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(31, 25, 22, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.delete-modal-overlay.is-hidden {
+    display: none;
+}
+
+.delete-modal {
+    background-color: #ffffff;
+    border-radius: 14px;
+    max-width: 420px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
+    border: 1px solid #f4e2d3;
+}
+
+.delete-modal h2 {
+    font-size: 20px;
+    color: #1f1916;
+    margin-bottom: 10px;
+}
+
+.delete-modal p {
+    font-size: 14px;
+    color: #5c504a;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-modal-cancel {
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1px solid #e5d5c8;
+    background-color: #fff6ee;
+    color: #4b403a;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-modal-delete {
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: none;
+    background-color: #dc2626;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.empty-cell {
+    text-align: center;
+    color: #7c6f67;
+    padding: 24px;
+}

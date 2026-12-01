@@ -1,0 +1,63 @@
+{% extends "hr_base.html" %}
+
+{% block title %}Internship Processing - Internship System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hr_workflow.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="hr-internship-processing-page" class="workflow-page">
+    <header class="page-header">
+        <h1 id="hr-internship-processing-title">Internship Processing</h1>
+        <p id="hr-internship-processing-subtitle">Complete approved internship applications</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section class="table-card">
+        <table id="hr-internship-processing-table" class="workflow-table">
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Applicant</th>
+                    <th>Internship</th>
+                    <th>Application Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if approved_requests %}
+                    {% for req in approved_requests %}
+                        <tr>
+                            <td>{{ req.request_id }}</td>
+                            <td>{{ req.applicant_name }}</td>
+                            <td>{{ req.internship_title }}</td>
+                            <td>{{ req.application_date }}</td>
+                            <td>
+                                <span class="status-badge status-{{ req.status_class }}">{{ req.status }}</span>
+                            </td>
+                            <td>
+                                <form method="POST" action="/hr/internship-processing/{{ req.id }}/complete">
+                                    <button type="submit" id="complete-internship-{{ req.id }}-btn" class="complete-btn">Complete Internship</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="empty-cell">No approved internship applications to complete.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </section>
+</div>
+{% endblock %}

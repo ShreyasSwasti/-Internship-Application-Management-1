@@ -1,0 +1,147 @@
+{% extends "hr_base.html" %}
+
+{% block title %}Internships - Internship System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hr_internships.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="hr-internships-page" class="hr-internships-page">
+    <div class="page-header-row">
+        <div class="page-header" style="margin-bottom: 0;">
+            <h1 id="hr-internships-title">Internships</h1>
+            <p id="hr-internships-subtitle">Manage internship openings</p>
+        </div>
+        <a id="add-internship-btn" class="btn-add-internship" href="/hr/internships/add">Add Internship</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form id="internships-filter-form" class="internships-filters" method="GET" action="/hr/internships">
+        <input
+            type="text"
+            id="search-internship-title"
+            name="search_internship_title"
+            placeholder="Search by internship title"
+            value="{{ search_internship_title }}"
+        >
+        <select id="department-filter" name="department" onchange="this.form.submit()">
+            {% for dept in department_options %}
+                <option value="{{ dept }}" {% if dept == selected_department %}selected{% endif %}>{{ dept }}</option>
+            {% endfor %}
+        </select>
+        <select id="duration-filter" name="duration" onchange="this.form.submit()">
+            {% for dur in duration_options %}
+                <option value="{{ dur }}" {% if dur == selected_duration %}selected{% endif %}>{{ dur }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filter</button>
+    </form>
+
+    <section id="internships-table-section" class="table-card">
+        <table id="internships-table" class="internships-table">
+            <thead>
+                <tr>
+                    <th>Internship ID</th>
+                    <th>Internship Title</th>
+                    <th>Department</th>
+                    <th>Duration</th>
+                    <th>Openings</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if internships %}
+                    {% for item in internships %}
+                        <tr>
+                            <td>{{ item.internship_code }}</td>
+                            <td>{{ item.title }}</td>
+                            <td>{{ item.department }}</td>
+                            <td>{{ item.duration }}</td>
+                            <td>{{ item.openings }}</td>
+                            <td>
+                                <span class="status-badge status-{{ item.status_class }}">{{ item.status }}</span>
+                            </td>
+                            <td>
+                                <div class="action-group">
+                                    <a
+                                        id="edit-internship-{{ item.id }}-btn"
+                                        class="btn-action btn-edit"
+                                        href="/hr/internships/{{ item.id }}/edit"
+                                    >Edit</a>
+                                    <button
+                                        type="button"
+                                        id="delete-internship-{{ item.id }}-btn"
+                                        class="btn-action btn-delete"
+                                        data-id="{{ item.id }}"
+                                        data-title="{{ item.title }}"
+                                    >Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr id="internships-empty-row">
+                        <td colspan="7" class="empty-cell">No internships found.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </section>
+</div>
+
+<div id="delete-modal-overlay" class="delete-modal-overlay is-hidden">
+    <div id="delete-modal" class="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+        <h2 id="delete-modal-title">Delete Internship</h2>
+        <p id="delete-modal-message">Are you sure you want to delete this internship?</p>
+        <form id="confirm-delete-internship-form" method="POST" action="">
+            <div class="modal-actions">
+                <button type="button" id="delete-modal-cancel-btn" class="btn-modal-cancel">Cancel</button>
+                <button type="submit" id="confirm-delete-internship-btn" class="btn-modal-delete">Delete</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (function () {
+        const overlay = document.getElementById("delete-modal-overlay");
+        const message = document.getElementById("delete-modal-message");
+        const form = document.getElementById("confirm-delete-internship-form");
+        const cancelBtn = document.getElementById("delete-modal-cancel-btn");
+        const deleteButtons = document.querySelectorAll(".btn-delete");
+
+        function closeModal() {
+            overlay.classList.add("is-hidden");
+            form.setAttribute("action", "");
+        }
+
+        deleteButtons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                const internshipId = btn.getAttribute("data-id");
+                const title = btn.getAttribute("data-title");
+                message.textContent = "Are you sure you want to delete \"" + title + "\"?";
+                form.setAttribute("action", "/hr/internships/" + internshipId + "/delete");
+                overlay.classList.remove("is-hidden");
+            });
+        });
+
+        cancelBtn.addEventListener("click", closeModal);
+        overlay.addEventListener("click", function (event) {
+            if (event.target === overlay) {
+                closeModal();
+            }
+        });
+    })();
+</script>
+{% endblock %}

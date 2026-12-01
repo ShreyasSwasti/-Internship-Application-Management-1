@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HR Portal - Internship System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="portal-layout">
+        <aside id="hr-sidebar" class="sidebar">
+            <div>
+                <div class="sidebar-brand">
+                    <div class="sidebar-brand-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                        </svg>
+                    </div>
+                    <span class="sidebar-brand-text">Internship System</span>
+                </div>
+
+                <nav id="hr-nav" class="nav-menu">
+                    <ul>
+                        <li>
+                            <a id="nav-hr-dashboard" href="/hr/dashboard" class="{% if active_nav == 'dashboard' %}active{% endif %}">
+                                Dashboard
+                            </a>
+                        </li>
+                        <li>
+                            <a id="nav-hr-internships" href="/hr/internships" class="{% if active_nav == 'internships' %}active{% endif %}">
+                                Internships
+                            </a>
+                        </li>
+                        <li>
+                            <a id="nav-hr-application-requests" href="/hr/application-requests" class="{% if active_nav == 'application_requests' %}active{% endif %}">
+                                Application Requests
+                            </a>
+                        </li>
+                        <li>
+                            <a id="nav-hr-internship-processing" href="/hr/internship-processing" class="{% if active_nav == 'internship_processing' %}active{% endif %}">
+                                Internship Processing
+                            </a>
+                        </li>
+                        <li>
+                            <a id="nav-hr-history" href="/hr/history" class="{% if active_nav == 'history' %}active{% endif %}">
+                                History
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        {{ (session.get('user_name', 'H')[:1] or 'H') | upper }}
+                    </div>
+                    <div class="user-info">
+                        <span id="hr-user-name" class="user-name">{{ session.get('user_name', 'HR Manager') }}</span>
+                        <span class="user-role">HR Manager</span>
+                    </div>
+                </div>
+                <a id="hr-logout-link" class="logout-link" href="/logout">Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

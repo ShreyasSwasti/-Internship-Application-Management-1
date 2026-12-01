@@ -1,0 +1,130 @@
+.workflow-page {
+    width: 100%;
+}
+
+.table-card {
+    background-color: #ffffff;
+    border: 1px solid #f4e2d3;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.04);
+}
+
+.workflow-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.workflow-table th,
+.workflow-table td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid #f7ebe1;
+    font-size: 14px;
+}
+
+.workflow-table th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #7c6f67;
+    background-color: #fffaf5;
+}
+
+.workflow-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-pending {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.status-under-review {
+    background-color: #ffedd5;
+    color: #c2410c;
+}
+
+.status-approved {
+    background-color: #ffedd5;
+    color: #ea580c;
+}
+
+.status-rejected {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.status-completed {
+    background-color: #f3f4f6;
+    color: #4b5563;
+}
+
+.workflow-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.workflow-actions form {
+    display: inline-block;
+}
+
+.approve-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #ea580c;
+    background-color: #ffffff;
+    color: #ea580c;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.approve-btn:hover {
+    background-color: #fff3e8;
+}
+
+.reject-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #dc2626;
+    background-color: #ffffff;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.reject-btn:hover {
+    background-color: #fef2f2;
+}
+
+.complete-btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid #ea580c;
+    background-color: #ffffff;
+    color: #ea580c;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.complete-btn:hover {
+    background-color: #fff3e8;
+}
+
+.empty-cell {
+    text-align: center;
+    color: #7c6f67;
+    padding: 24px;
+}

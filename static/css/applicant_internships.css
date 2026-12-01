@@ -1,0 +1,229 @@
+.applicant-internships-page {
+    width: 100%;
+}
+
+.internships-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #fff3e8;
+    border: 1px solid #f4e2d3;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+}
+
+.internships-filters input,
+.internships-filters select {
+    padding: 10px 14px;
+    border: 1px solid #f3d5be;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-size: 14px;
+    color: #2c2522;
+    outline: none;
+}
+
+.internships-filters input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.internships-filters button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ea580c;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.table-card {
+    background-color: #ffffff;
+    border: 1px solid #f4e2d3;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.04);
+}
+
+.applicant-internships-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.applicant-internships-table th,
+.applicant-internships-table td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid #f7ebe1;
+    font-size: 14px;
+}
+
+.applicant-internships-table th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #7c6f67;
+    background-color: #fffaf5;
+}
+
+.applicant-internships-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-active {
+    background-color: #ea580c;
+    color: #ffffff;
+}
+
+.status-inactive {
+    background-color: #ffedd5;
+    color: #9a3412;
+}
+
+.apply-btn {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 8px;
+    background-color: #ea580c;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.apply-btn:hover {
+    background-color: #c2410c;
+}
+
+.apply-btn-disabled {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 8px;
+    background-color: #e5e7eb;
+    color: #9ca3af;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: not-allowed;
+}
+
+.application-form {
+    background-color: #ffffff;
+    border: 1px solid #f4e2d3;
+    border-radius: 14px;
+    padding: 28px;
+    max-width: 640px;
+    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.04);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #2c2522;
+    margin-bottom: 6px;
+}
+
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #f3d5be;
+    border-radius: 10px;
+    background-color: #fff6ee;
+    font-size: 14px;
+    font-family: inherit;
+    color: #2c2522;
+    outline: none;
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-primary {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #ea580c;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: #c2410c;
+}
+
+.btn-cancel {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: 10px;
+    background-color: #fff3e8;
+    color: #6b5e57;
+    border: 1px solid #f3d5be;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #ea580c;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.message {
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.message.error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.message.success {
+    background-color: #ffedd5;
+    color: #9a3412;
+    border: 1px solid #fed7aa;
+}
+
+.empty-cell {
+    text-align: center;
+    color: #7c6f67;
+    padding: 24px;
+}

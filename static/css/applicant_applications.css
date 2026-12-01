@@ -1,0 +1,75 @@
+.applicant-applications-page {
+    width: 100%;
+}
+
+.table-card {
+    background-color: #ffffff;
+    border: 1px solid #f4e2d3;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.04);
+}
+
+.applicant-applications-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.applicant-applications-table th,
+.applicant-applications-table td {
+    padding: 14px 20px;
+    text-align: left;
+    border-bottom: 1px solid #f7ebe1;
+    font-size: 14px;
+}
+
+.applicant-applications-table th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #7c6f67;
+    background-color: #fffaf5;
+}
+
+.applicant-applications-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-pending {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.status-under-review {
+    background-color: #ffedd5;
+    color: #c2410c;
+}
+
+.status-approved {
+    background-color: #ffedd5;
+    color: #ea580c;
+}
+
+.status-completed {
+    background-color: #f3f4f6;
+    color: #4b5563;
+}
+
+.status-rejected {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.empty-cell {
+    text-align: center;
+    color: #7c6f67;
+    padding: 24px;
+}

@@ -1,0 +1,67 @@
+{% extends "hr_base.html" %}
+
+{% block title %}Edit Internship - Internship System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hr_add_internship.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="edit-internship-page" class="add-internship-page">
+    <header class="page-header">
+        <h1 id="edit-internship-title">Edit Internship</h1>
+        <p id="edit-internship-subtitle">Update internship details</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section id="edit-internship-card" class="form-card">
+        <div class="form-card-header">
+            <h2>Internship Details</h2>
+            <p>Modify the internship information</p>
+        </div>
+
+        <form id="edit-internship-form" method="POST" action="/hr/internships/{{ internship.id }}/edit" novalidate>
+            <div class="form-group">
+                <label for="title">Internship Title</label>
+                <input type="text" id="title" name="title" value="{{ internship.title }}">
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department</label>
+                <input type="text" id="department" name="department" value="{{ internship.department }}">
+            </div>
+
+            <div class="form-group">
+                <label for="duration">Duration</label>
+                <input type="text" id="duration" name="duration" value="{{ internship.duration }}">
+            </div>
+
+            <div class="form-group">
+                <label for="openings">Openings</label>
+                <input type="text" id="openings" name="openings" value="{{ internship.openings }}">
+            </div>
+
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="">Select status</option>
+                    <option value="Active" {% if internship.status == 'Active' %}selected{% endif %}>Active</option>
+                    <option value="Inactive" {% if internship.status == 'Inactive' %}selected{% endif %}>Inactive</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="edit-internship-submit-btn" class="btn-submit">Save Changes</button>
+                <a id="edit-internship-cancel-btn" class="btn-cancel" href="/hr/internships">Cancel</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

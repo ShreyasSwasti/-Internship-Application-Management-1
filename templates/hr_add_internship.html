@@ -1,0 +1,67 @@
+{% extends "hr_base.html" %}
+
+{% block title %}Add Internship - Internship System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hr_add_internship.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="add-internship-page" class="add-internship-page">
+    <header class="page-header">
+        <h1 id="add-internship-title">Add Internship</h1>
+        <p id="add-internship-subtitle">Create a new internship opening</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section id="add-internship-card" class="form-card">
+        <div class="form-card-header">
+            <h2>Internship Details</h2>
+            <p>Enter the internship information</p>
+        </div>
+
+        <form id="add-internship-form" method="POST" action="/hr/internships/add" novalidate>
+            <div class="form-group">
+                <label for="title">Internship Title</label>
+                <input type="text" id="title" name="title" value="{{ form_data.get('title', '') }}">
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department</label>
+                <input type="text" id="department" name="department" value="{{ form_data.get('department', '') }}">
+            </div>
+
+            <div class="form-group">
+                <label for="duration">Duration</label>
+                <input type="text" id="duration" name="duration" placeholder="e.g. 3 Months" value="{{ form_data.get('duration', '') }}">
+            </div>
+
+            <div class="form-group">
+                <label for="openings">Openings</label>
+                <input type="text" id="openings" name="openings" value="{{ form_data.get('openings', '') }}">
+            </div>
+
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="">Select status</option>
+                    <option value="Active" {% if form_data.get('status') == 'Active' %}selected{% endif %}>Active</option>
+                    <option value="Inactive" {% if form_data.get('status') == 'Inactive' %}selected{% endif %}>Inactive</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="add-internship-submit-btn" class="btn-submit">Add Internship</button>
+                <a id="add-internship-cancel-btn" class="btn-cancel" href="/hr/internships">Cancel</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

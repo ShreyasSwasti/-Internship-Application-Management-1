@@ -1,0 +1,53 @@
+{% extends "applicant_base.html" %}
+
+{% block title %}My Applications - Internship System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/applicant_applications.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="applicant-applications-page" class="applicant-applications-page">
+    <header class="page-header">
+        <h1 id="applicant-applications-title">My Applications</h1>
+        <p id="applicant-applications-subtitle">View your internship applications</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section class="table-card">
+        <table id="applicant-applications-table" class="applicant-applications-table">
+            <thead>
+                <tr>
+                    <th>Internship Title</th>
+                    <th>Application Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if applications %}
+                    {% for item in applications %}
+                        <tr>
+                            <td>{{ item.internship_title }}</td>
+                            <td>{{ item.application_date }}</td>
+                            <td>
+                                <span class="status-badge status-{{ item.status_class }}">{{ item.status }}</span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="3" class="empty-cell">No internship applications found.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </section>
+</div>
+{% endblock %}

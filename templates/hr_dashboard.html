@@ -1,0 +1,107 @@
+{% extends "hr_base.html" %}
+
+{% block title %}HR Manager Dashboard - Internship System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hr_dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="hr-dashboard-page" class="hr-dashboard">
+    <header class="page-header">
+        <h1 id="hr-dashboard-title">HR Manager Dashboard</h1>
+        <p id="hr-dashboard-subtitle">Overview of your internship application system</p>
+    </header>
+
+    <section id="stats-grid" class="stats-grid">
+        <article id="stat-total-internships" class="stat-card">
+            <div>
+                <p class="stat-label">Total Internships</p>
+                <span class="stat-value" id="total-internships-value">{{ stats.total_internships }}</span>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                </svg>
+            </div>
+        </article>
+
+        <article id="stat-active-internships" class="stat-card">
+            <div>
+                <p class="stat-label">Active Internships</p>
+                <span class="stat-value" id="active-internships-value">{{ stats.active_internships }}</span>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+        </article>
+
+        <article id="stat-pending-applications" class="stat-card">
+            <div>
+                <p class="stat-label">Pending Applications</p>
+                <span class="stat-value" id="pending-applications-value">{{ stats.pending_applications }}</span>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+            </div>
+        </article>
+
+        <article id="stat-approved-applications" class="stat-card">
+            <div>
+                <p class="stat-label">Approved Applications</p>
+                <span class="stat-value" id="approved-applications-value">{{ stats.approved_applications }}</span>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+            </div>
+        </article>
+    </section>
+
+    <section id="internship-recruitment-overview" class="overview-section">
+        <h2 id="internship-recruitment-overview-title" class="overview-title">Internship Recruitment Overview</h2>
+        <article class="table-panel">
+            <div class="table-panel-header">Recent Internship Applications</div>
+            <table id="recent-internship-applications-table" class="recent-requests-table">
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Applicant</th>
+                        <th>Internship</th>
+                        <th>Application Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if recent_requests %}
+                        {% for request in recent_requests %}
+                            <tr>
+                                <td>{{ request.request_id }}</td>
+                                <td>{{ request.applicant_name }}</td>
+                                <td>{{ request.internship_title }}</td>
+                                <td>{{ request.application_date }}</td>
+                                <td>
+                                    <span class="status-badge status-{{ request.status_class }}">{{ request.status }}</span>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="empty-cell">No recent internship applications.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </article>
+    </section>
+</div>
+{% endblock %}

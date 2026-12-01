@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Applicant Portal - Internship System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="portal-layout">
+        <aside id="applicant-sidebar" class="sidebar">
+            <div>
+                <div class="sidebar-brand">
+                    <div class="sidebar-brand-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                        </svg>
+                    </div>
+                    <span class="sidebar-brand-text">Internship System</span>
+                </div>
+
+                <nav id="applicant-nav" class="nav-menu">
+                    <ul>
+                        <li>
+                            <a id="nav-applicant-dashboard" href="/applicant/dashboard" class="{% if active_nav == 'dashboard' %}active{% endif %}">
+                                Dashboard
+                            </a>
+                        </li>
+                        <li>
+                            <a id="nav-applicant-internships" href="/applicant/internships" class="{% if active_nav == 'internships' %}active{% endif %}">
+                                Browse Internships
+                            </a>
+                        </li>
+                        <li>
+                            <a id="nav-applicant-applications" href="/applicant/applications" class="{% if active_nav == 'applications' %}active{% endif %}">
+                                My Applications
+                            </a>
+                        </li>
+                        <li>
+                            <a id="nav-applicant-history" href="/applicant/history" class="{% if active_nav == 'history' %}active{% endif %}">
+                                History
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        {{ (session.get('user_name', 'A')[:1] or 'A') | upper }}
+                    </div>
+                    <div class="user-info">
+                        <span id="applicant-user-name" class="user-name">{{ session.get('user_name', 'Applicant') }}</span>
+                        <span class="user-role">Applicant</span>
+                    </div>
+                </div>
+                <a id="applicant-logout-link" class="logout-link" href="/logout">Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

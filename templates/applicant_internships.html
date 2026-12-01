@@ -1,0 +1,94 @@
+{% extends "applicant_base.html" %}
+
+{% block title %}Browse Internships - Internship System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/applicant_internships.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="applicant-internships-page" class="applicant-internships-page">
+    <header class="page-header">
+        <h1 id="applicant-internships-title">Browse Internships</h1>
+        <p id="applicant-internships-subtitle">View and apply for internships</p>
+    </header>
+
+    <form id="applicant-internships-filter-form" class="internships-filters" method="GET" action="/applicant/internships">
+        <input
+            type="text"
+            id="search-internship-title"
+            name="search_internship_title"
+            placeholder="Search by internship title"
+            value="{{ search_internship_title }}"
+        >
+        <select id="department-filter" name="department" onchange="this.form.submit()">
+            {% for dept in department_options %}
+                <option value="{{ dept }}" {% if dept == selected_department %}selected{% endif %}>{{ dept }}</option>
+            {% endfor %}
+        </select>
+        <select id="duration-filter" name="duration" onchange="this.form.submit()">
+            {% for dur in duration_options %}
+                <option value="{{ dur }}" {% if dur == selected_duration %}selected{% endif %}>{{ dur }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filter</button>
+    </form>
+
+    <section class="table-card">
+        <table id="applicant-internships-table" class="applicant-internships-table">
+            <thead>
+                <tr>
+                    <th>Internship Title</th>
+                    <th>Department</th>
+                    <th>Duration</th>
+                    <th>Openings</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if internships %}
+                    {% for item in internships %}
+                        <tr>
+                            <td>{{ item.title }}</td>
+                            <td>{{ item.department }}</td>
+                            <td>{{ item.duration }}</td>
+                            <td>{{ item.openings }}</td>
+                            <td>
+                                <span class="status-badge status-{{ item.status_class }}">{{ item.status }}</span>
+                            </td>
+                            <td>
+                                {% if item.can_apply %}
+                                    <a
+                                        id="apply-internship-{{ item.id }}-btn"
+                                        class="apply-btn"
+                                        href="/applicant/internships/apply?internship_id={{ item.id }}"
+                                    >Apply</a>
+                                {% elif item.is_applied %}
+                                    <button
+                                        type="button"
+                                        id="apply-internship-{{ item.id }}-btn"
+                                        class="apply-btn-disabled"
+                                        disabled
+                                    >Applied</button>
+                                {% else %}
+                                    <button
+                                        type="button"
+                                        id="apply-internship-{{ item.id }}-btn"
+                                        class="apply-btn-disabled"
+                                        disabled
+                                    >Apply</button>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="empty-cell">No internships found.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </section>
+</div>
+{% endblock %}

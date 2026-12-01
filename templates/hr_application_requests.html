@@ -1,0 +1,72 @@
+{% extends "hr_base.html" %}
+
+{% block title %}Application Requests - Internship System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hr_workflow.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="hr-application-requests-page" class="workflow-page">
+    <header class="page-header">
+        <h1 id="hr-application-requests-title">Application Requests</h1>
+        <p id="hr-application-requests-subtitle">Approve or reject internship applications</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section class="table-card">
+        <table id="hr-application-requests-table" class="workflow-table">
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Applicant</th>
+                    <th>Internship</th>
+                    <th>Application Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if requests_list %}
+                    {% for req in requests_list %}
+                        <tr>
+                            <td>{{ req.request_id }}</td>
+                            <td>{{ req.applicant_name }}</td>
+                            <td>{{ req.internship_title }}</td>
+                            <td>{{ req.application_date }}</td>
+                            <td>
+                                <span class="status-badge status-{{ req.status_class }}">{{ req.status }}</span>
+                            </td>
+                            <td>
+                                {% if req.can_decide %}
+                                    <div class="workflow-actions">
+                                        <form method="POST" action="/hr/application-requests/{{ req.id }}/approve">
+                                            <button type="submit" id="approve-request-{{ req.id }}-btn" class="approve-btn">Approve</button>
+                                        </form>
+                                        <form method="POST" action="/hr/application-requests/{{ req.id }}/reject">
+                                            <button type="submit" id="reject-request-{{ req.id }}-btn" class="reject-btn">Reject</button>
+                                        </form>
+                                    </div>
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="empty-cell">No application requests found.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </section>
+</div>
+{% endblock %}

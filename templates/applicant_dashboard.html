@@ -1,0 +1,100 @@
+{% extends "applicant_base.html" %}
+
+{% block title %}Applicant Dashboard - Internship System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/applicant_dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="applicant-dashboard-page" class="applicant-dashboard">
+    <header class="page-header">
+        <h1 id="applicant-dashboard-title">Applicant Dashboard</h1>
+        <p id="applicant-dashboard-subtitle">Welcome back, {{ user_name }}!</p>
+    </header>
+
+    <section id="stats-grid" class="stats-grid">
+        <article id="stat-total-applications" class="stat-card">
+            <div>
+                <p class="stat-label">Total Applications</p>
+                <p class="stat-value" id="total-applications-value">{{ stats.total_applications }}</p>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+            </div>
+        </article>
+
+        <article id="stat-approved-applications" class="stat-card">
+            <div>
+                <p class="stat-label">Approved Applications</p>
+                <p class="stat-value" id="approved-applications-value">{{ stats.approved_applications }}</p>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+        </article>
+
+        <article id="stat-completed-internships" class="stat-card">
+            <div>
+                <p class="stat-label">Completed Internships</p>
+                <p class="stat-value" id="completed-internships-value">{{ stats.completed_internships }}</p>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+            </div>
+        </article>
+
+        <article id="stat-active-applications" class="stat-card">
+            <div>
+                <p class="stat-label">Active Applications</p>
+                <p class="stat-value" id="active-applications-value">{{ stats.active_applications }}</p>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+            </div>
+        </article>
+    </section>
+
+    <section id="current-application-status" class="status-section">
+        <div class="status-section-header">
+            <h2 id="current-application-status-title">Current Application Status</h2>
+        </div>
+        <table id="current-application-status-table" class="current-applications-table">
+            <thead>
+                <tr>
+                    <th>Internship Title</th>
+                    <th>Application Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if current_applications %}
+                    {% for item in current_applications %}
+                        <tr>
+                            <td>{{ item.internship_title }}</td>
+                            <td>{{ item.application_date }}</td>
+                            <td>
+                                <span class="status-badge status-{{ item.status_class }}">{{ item.status }}</span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr id="current-applications-empty-row">
+                        <td colspan="3" class="empty-cell">No current internship applications</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </section>
+</div>
+{% endblock %}
